@@ -1,6 +1,6 @@
 "use client";
 import { cn } from '@/lib/utils'
-import { CallParticipantsList, PaginatedGridLayout, SpeakerLayout } from '@stream-io/video-react-sdk';
+import { CallControls, CallParticipantsList, PaginatedGridLayout, SpeakerLayout } from '@stream-io/video-react-sdk';
 import React, { useState } from 'react'
 
 
@@ -27,20 +27,21 @@ const MeetingRoom = () => {
 
 
     return (
-        <section className='relative h-screen w-full overflow-hidden pt-4 text-white'>
+        <section className='relative h-screen w-full pb-[6%] overflow-hidden text-white'>
             <div className='relative flex size-full  items-center justify-center'>
                 <div className='flex size-full max-w-[1000px] items-center'>
                     <CallLayout />
                 </div>
-                <div className={cn('h-[calc(100vh-80px)] hidden ml-2', {
+                <div className={cn('h-[calc(100vh-86px)] hidden ml-2', {
                     "show-block": showParticipants
                 })}>
                     <CallParticipantsList onClose={() => setShowParticipants(false)} />
-
                 </div>
-
             </div>
-
+            <div className='flex bottom-0  w-full gap-5 items-center justify-center'>
+                Hell
+                <CallControls />
+            </div>
         </section>
     )
 }
