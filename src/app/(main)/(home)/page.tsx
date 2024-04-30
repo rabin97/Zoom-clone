@@ -1,9 +1,18 @@
+"use client"
 import MeetingLists from '@/components/MeetingLists';
-import React from 'react'
+import { useTime } from '@/hooks/UseTime';
+import React, { } from 'react'
 
 const Home = () => {
-    const time = new Date().toLocaleTimeString("en-US", { hour: '2-digit', minute: '2-digit', hour12: true });
-    const date = new Date().toLocaleDateString("en-US", { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+
+    const { currentTime } = useTime()
+    const time = currentTime.toLocaleTimeString("en-US", { hour: '2-digit', minute: '2-digit', hour12: true });
+    const date = currentTime.toLocaleDateString("en-US", { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+
+
+
     return (
         <section className='size-full flex flex-col gap-10 text-white '>
             <div className='h-[300px] w-full rounded-[20px] bg-hero bg-cover'>
