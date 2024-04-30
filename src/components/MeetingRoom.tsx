@@ -1,7 +1,8 @@
 "use client";
 import { cn } from '@/lib/utils'
-import { CallControls, CallParticipantsList, PaginatedGridLayout, SpeakerLayout } from '@stream-io/video-react-sdk';
-import React, { useState } from 'react'
+import { CallControls, CallParticipantsList, PaginatedGridLayout, SpeakerLayout, useCall, useCallStateHooks } from '@stream-io/video-react-sdk';
+import { useRouter } from 'next/navigation';
+import React, { useEffect, useMemo, useState } from 'react'
 
 
 type CallLayoutType = 'grid' | 'speaker-left' | 'speaker-right';
@@ -9,21 +10,35 @@ type CallLayoutType = 'grid' | 'speaker-left' | 'speaker-right';
 
 
 const MeetingRoom = () => {
+    const router = useRouter()
 
     const [layout, setLayout] = useState<CallLayoutType>('speaker-left');
     const [showParticipants, setShowParticipants] = useState(false)
+    const call = useCall();
 
 
     const CallLayout = () => {
         switch (layout) {
-            case 'grid':
-                return <PaginatedGridLayout />;
+            case 'speaker-left':
+                return <SpeakerLayout participantsBarPosition="right" />;
             case 'speaker-right':
                 return <SpeakerLayout participantsBarPosition="left" />;
             default:
-                return <SpeakerLayout participantsBarPosition="right" />;
+                return <PaginatedGridLayout />;
         }
     };
+    const { useCallCallingState, useParticipants } = useCallStateHooks();
+    const callingState = useCallCallingState();
+    console.log("🚀 ~ MeetingRoom ~ callingState:", callingState)
+
+    useEffect(() => {
+
+        if (callingState === 'left') {
+
+            router.push('/')
+        }
+
+    }, [callingState])
 
 
     return (

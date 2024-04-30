@@ -17,6 +17,6 @@ export const SidebarLinks = [
     {
         label: "Personal Room",
         icon: "/icons/add-personal.svg",
-        path: "/personal"
+        path: "/personal-room"
     },
 ]
