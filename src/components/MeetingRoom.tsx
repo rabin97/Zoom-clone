@@ -29,20 +29,17 @@ const MeetingRoom = () => {
     };
     const { useCallCallingState, useParticipants } = useCallStateHooks();
     const callingState = useCallCallingState();
-    console.log("🚀 ~ MeetingRoom ~ callingState:", callingState)
+    // console.log("🚀 ~ MeetingRoom ~ callingState:", callingState)
 
     useEffect(() => {
-
         if (callingState === 'left') {
-
             router.push('/')
         }
-
     }, [callingState])
 
 
     return (
-        <section className='relative h-screen w-full pb-[6%] overflow-hidden text-white'>
+        <section className='relative h-screen w-full  overflow-hidden text-white'>
             <div className='relative flex size-full  items-center justify-center'>
                 <div className='flex size-full max-w-[1000px] items-center'>
                     <CallLayout />
@@ -53,8 +50,7 @@ const MeetingRoom = () => {
                     <CallParticipantsList onClose={() => setShowParticipants(false)} />
                 </div>
             </div>
-            <div className='flex bottom-0  w-full gap-5 items-center justify-center'>
-                Hell
+            <div className='fixed bottom-0  w-full gap-5 items-center justify-center'>
                 <CallControls />
             </div>
         </section>
