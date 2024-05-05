@@ -1,11 +1,12 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 const ProtcetedRoutes = createRouteMatcher([
+    "/",
     "/previous",
     "/upcoming",
     "/recording",
     "/personal-room",
-    // "/meeting(.*)",
+    "/meeting(.*)",
 
 ]);
 
