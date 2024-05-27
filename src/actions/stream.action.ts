@@ -9,13 +9,16 @@ const apiSecrect = process.env.STREAM_SECTRET_KEY;
 
 export const tokenProvider = async () => {
     const user = await currentUser();
+    // console.log("🚀 ~ tokenProvider ~ user:", user)
 
 
     if (!apiKey || !apiSecrect) {
         throw new Error('Stream API key and secret key are required');
     }
 
+    // const userId = user
     const userId = user ? user?.id : crypto.randomUUID()
+    // console.log("🚀 ~ tokenProvider ~ userId:", userId)
 
     const client = new StreamClient(apiKey, apiSecrect);
 

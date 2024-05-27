@@ -26,7 +26,7 @@ const MeetingLists = () => {
     })
     const [callDetails, setCallDetails] = useState<Call>()
     const client = useStreamVideoClient()
-    console.log("🚀 ~ MeetingLists ~ values:", values)
+    // console.log("🚀 ~ MeetingLists ~ values:", values)
 
     const createMeeting = async () => {
         if (!client) return;
